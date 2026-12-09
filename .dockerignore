@@ -1,0 +1,6 @@
+target/
+.git/
+k8s/
+scripts/
+*.md
+tls.*

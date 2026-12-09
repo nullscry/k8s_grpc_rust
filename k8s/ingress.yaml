@@ -1,0 +1,39 @@
+# Routes each gRPC service by its path prefix; TLS ends at the ingress.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: grpc
+  annotations:
+    nginx.ingress.kubernetes.io/backend-protocol: GRPC
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  tls:
+    - secretName: tls-grpc-local
+      hosts:
+        - grpc.local
+  rules:
+    - host: grpc.local
+      http:
+        paths:
+          - path: /clock.Clock/
+            pathType: Prefix
+            backend:
+              service:
+                name: clock
+                port:
+                  number: 80
+          - path: /numbers.Calculate/
+            pathType: Prefix
+            backend:
+              service:
+                name: numbers
+                port:
+                  number: 80
+          - path: /dbapi.Database/
+            pathType: Prefix
+            backend:
+              service:
+                name: dbapi
+                port:
+                  number: 80
